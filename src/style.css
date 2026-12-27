@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-marca: #1f2a5c;
+  --color-acento: #ff8a6b;
+  --color-tinta: #171c33;
+  --color-gris: #535a75;
+  --color-fondo: #f5f6fb;
+  --color-linea: #d0d4e6;
+  --color-rechazo: #b3261e;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  body { background: var(--color-fondo); color: var(--color-tinta); font-size: 1.0625rem; line-height: 1.6; }
+  h1, h2, h3 { font-stretch: 112%; font-weight: 750; line-height: 1.12; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-acento); outline-offset: 3px; box-shadow: 0 0 0 3px var(--color-tinta); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { transition: none !important; animation: none !important; }
+  }
+}
+
+@utility ancho { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+@utility enlace { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; text-decoration-color: var(--color-acento); &:hover { text-decoration-color: currentColor; } }
